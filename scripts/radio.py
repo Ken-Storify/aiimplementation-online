@@ -260,7 +260,7 @@ def tile(ep):
     <img src="images/radio-{ep['id']}.jpg" alt="" width="140" height="140">
     <div>
       <div class="radio-band-kicker">AI Radio &middot; {pretty_date(ep['date'])} &middot; {E(ep['duration'])}</div>
-      <h2>Listen to this week's AI Radio</h2>
+      <h2>Latest AI Radio episode</h2>
       <p>{E(ep['title'])}. {E(ep['summary'])}</p>
       <a href="radio/{ep['id']}.html" class="radio-btn">Listen now</a>
       <a href="ai-radio.html" class="radio-band-more">All episodes &rarr;</a>

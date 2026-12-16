@@ -16,8 +16,12 @@ document.addEventListener("DOMContentLoaded", function () {
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector("nav.main-nav");
   if (toggle && nav) {
+    if (!nav.id) { nav.id = "main-nav"; }
+    toggle.setAttribute("aria-controls", nav.id);
+    toggle.setAttribute("aria-expanded", nav.classList.contains("open") ? "true" : "false");
     toggle.addEventListener("click", function () {
-      nav.classList.toggle("open");
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
   }
 
