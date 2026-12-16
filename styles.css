@@ -496,3 +496,32 @@ footer.site-footer .disclosure { color: #8f97ab; font-size: 0.82rem; max-width: 
 }
 .radio-btn { display: inline-block; background: var(--navy); color: var(--white) !important; padding: 12px 24px; border-radius: 4px; font-weight: 700; text-decoration: none !important; }
 .radio-btn:hover { background: var(--navy-dark); }
+
+/* ---------- Homepage tiles: latest post per section ---------- */
+.card.card-post .card-post-date {
+  display: block;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.card.card-post h3.card-post-title { font-size: 1.35rem; margin-bottom: 10px; }
+.card.card-post h3.card-post-title a { color: var(--navy); text-decoration: none; }
+.card.card-post h3.card-post-title a:hover { color: var(--gold-dark); }
+.card.card-post p.card-post-summary { flex-grow: 1; }
+.card.card-post a.card-read {
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+.card.card-post a.card-read:hover { color: var(--gold-dark); }
+.card.card-post a.enter {
+  border-top: 1px solid #e6e2d8;
+  padding-top: 12px;
+  margin-top: 14px;
+  font-weight: 600;
+}

@@ -20,21 +20,17 @@ levels below are updated for every section that got a new post that week:
    add a new newest-first `<li>` to the **Archive** list. Last week's Latest
    moves down into Archive.
 
-3. **Homepage** (`index.html`): each of the three `.card` blocks has a
-   `.card-latest` element:
+3. **Homepage** (`index.html`): since Dec 15, 2026 each of the three section tiles
+   (`.card.card-post`) leads with that section's latest post: the date, the post
+   title as the headline (linked), the post's own meta description as the summary,
+   and a "Read it" link, followed by the "Enter the ... section" link.
 
-   ```html
-   <div class="card-latest">
-     <span class="card-latest-label">Latest &middot; MONTH D, YYYY</span>
-     <a href="posts/<section>/YYYY-MM-DD-slug.html">Exact Post Title</a>
-   </div>
-   ```
-
-   Update the date, title, and href to match that section's new Latest post.
-   These are **hardcoded** (deliberately, for SEO — there is no script that
-   fills them in). If the homepage isn't updated, the section pages will show
-   the new post but the front page will still show last week's — that's the
-   bug this checklist exists to prevent.
+   Refresh the tiles by running `python3 scripts/home_tiles.py` from the repo root
+   after the new post files exist. It reads each section's newest post file, so the
+   tiles are hardcoded HTML (good for SEO) but filled in by the script. Check with
+   `python3 scripts/home_tiles.py --check`. If the homepage isn't updated, the
+   section pages will show the new post but the front page will still show last
+   week's. That's the bug this checklist exists to prevent.
 
    Then, below the cards, `index.html` has a **`.home-archive`** section with
    one `.archive-col` per section (the smaller "The archive" tiles). Move the
@@ -56,8 +52,8 @@ levels below are updated for every section that got a new post that week:
    regenerated files with the post.
 
 When applying a pre-built weekly patch that only touches the section pages and
-post files, update `index.html` yourself in the same commit — both the three
-`.card-latest` blocks and the `.home-archive` tiles — so the homepage doesn't
+post files, update `index.html` yourself in the same commit: run
+`python3 scripts/home_tiles.py` for the three section tiles, and update the `.home-archive` tiles, so the homepage doesn't
 fall behind.
 
 ## Verifying a homepage change
@@ -81,9 +77,9 @@ python3 scripts/seo.py
 ```
 
 It writes `radio/<date>-<slug>.html`, `audio/<date>-<slug>.mp3`,
-`images/radio-<date>-<slug>.jpg`, regenerates `ai-radio.html`, `radio.xml`, and the
-`<!-- radio:start -->…<!-- radio:end -->` "Listen to this week's AI Radio" band in
-`index.html` (do not hand-edit that band), then `seo.py` adds Plausible and refreshes
+`images/radio-<date>-<slug>.jpg`, and regenerates `ai-radio.html` and `radio.xml`.
+Since Dec 15, 2026 the homepage does not show AI Radio (Ken's call): `radio.py` never
+adds a band to `index.html` and removes one if it finds it. The radio pages stay live. Then `seo.py` adds Plausible and refreshes
 the sitemap and `llms.txt`. Commit everything, including the MP3 (about 15 MB, fine for
 GitHub and Vercel). The show notes JSON must have `show_title`, `show_duration`,
 `two_sentence_summary`, `date_of_generation` and `timecoded_transcript`.

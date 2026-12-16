@@ -52,9 +52,8 @@ This is how the site stays current, and it's a small, repeatable checklist, not 
    - Add a new `<li>` to the **Archive** list, newest first, linking to the post you just
      added. The post that was in "Latest" last week doesn't disappear, it just moves down
      into the Archive list, this is what keeps every past edition permanently reachable.
-5. On the home page (`index.html`), update that section's card. Each of the three `.card`
-   blocks has a `.card-latest` element with a date label and a post link, update the date,
-   the title, and the `href` to match the new Latest post. These are hardcoded on purpose
+5. On the home page (`index.html`), refresh the three section tiles, which lead with each
+   section's latest post, by running `python3 scripts/home_tiles.py` (see `CLAUDE.md`). These are hardcoded on purpose
    (so the titles are crawlable for SEO), which means they don't update themselves, if you
    skip this step the front page will keep showing last week's post while the section page
    shows the new one. See `CLAUDE.md` for the exact markup.

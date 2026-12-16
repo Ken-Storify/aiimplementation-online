@@ -10,7 +10,8 @@ What it does
   3. Records the episode in radio/episodes.json, then regenerates:
        ai-radio.html   (archive of every episode, newest first)
        radio.xml       (podcast RSS feed with audio enclosures)
-       the homepage "Listen to this week's AI Radio" band in index.html
+       and removes any AI Radio band from the homepage (Ken asked on Dec 15, 2026
+       that the homepage no longer promote AI Radio)
   Afterwards run `python3 scripts/seo.py` (adds Plausible, sitemap, llms.txt) and commit.
 """
 import argparse
@@ -253,34 +254,14 @@ def archive_page(eps):
                 f"{BASE}/images/radio-{latest['id']}.jpg", "") + body
 
 
-def tile(ep):
-    return f"""<!-- radio:start -->
-<section class="radio-band">
-  <div class="container radio-band-inner">
-    <img src="images/radio-{ep['id']}.jpg" alt="" width="140" height="140">
-    <div>
-      <div class="radio-band-kicker">AI Radio &middot; {pretty_date(ep['date'])} &middot; {E(ep['duration'])}</div>
-      <h2>Latest AI Radio episode</h2>
-      <p>{E(ep['title'])}. {E(ep['summary'])}</p>
-      <a href="radio/{ep['id']}.html" class="radio-btn">Listen now</a>
-      <a href="ai-radio.html" class="radio-band-more">All episodes &rarr;</a>
-    </div>
-  </div>
-</section>
-<!-- radio:end -->"""
-
-
-def update_home(ep):
+def update_home(ep=None):
+    """Keep the homepage free of the AI Radio band. Never adds it."""
     p = ROOT / "index.html"
     s = p.read_text(encoding="utf-8")
-    block = tile(ep)
-    if "<!-- radio:start -->" in s:
-        s = re.sub(r"<!-- radio:start -->.*?<!-- radio:end -->", lambda m: block, s, flags=re.S)
-    else:
-        marker = '<div class="hero">'
-        assert marker in s, "hero not found in index.html"
-        s = s.replace(marker, block + "\n\n" + marker, 1)
-    p.write_text(s, encoding="utf-8")
+    new = re.sub(r"\n*<!-- radio:start -->.*?<!-- radio:end -->\n*", "\n\n", s, flags=re.S)
+    if new != s:
+        p.write_text(new, encoding="utf-8")
+        print("removed the AI Radio band from index.html")
 
 
 def write_feed(eps):
