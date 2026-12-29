@@ -220,6 +220,8 @@ def write_llms(posts):
         "## Free resource",
         f"- [Board-Ready AI Governance Starter Packet]({BASE}/starter-packet.html): board resolution, data governance policy, 90-day sprint, and board briefing templates",
         f"- [General Business AI Governance Starter Packet]({BASE}/general-business-packet.html): board resolution, AI use and data policy, 90-day sprint, and board briefing for any industry",
+        f"- [30-Day AI Coverage and Contract Audit]({BASE}/ai-coverage-audit.html): worksheet to map AI uses to insurance policies, get written broker answers, and review AI vendor contracts",
+        f"- [The Second Look: AI Tool Review Worksheet]({BASE}/second-look.html): reusable review of an AI tool after approval, covering behavior under pushback, insurance coverage, and state rules",
         "",
         "## Author and book",
         "- [Ken Leatherman](https://kenleatherman.com): author, speaker, creator of the Leadership in Tough Times (LITT) framework",
