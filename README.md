@@ -90,7 +90,7 @@ by hand, everything here is structured so that move wouldn't require starting ov
 
 ## Known placeholders, fix before going live
 
-- All `mailto:` links point to `ken_leatherman@ajg.com`. Confirm that's the address you want
+- All `mailto:` links point to `ken@kenleatherman.com`. Confirm that's the address you want
   public before this ships.
 - The governance section has no dedicated lead magnet yet, it's honestly framed as "standing
   up ahead of The AI Implementation Crisis." Revisit once that book has enough material.
