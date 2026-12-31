@@ -45,7 +45,7 @@ def tile(section):
     return (
         f'\n      <div class="eyebrow">{LABEL[section]}</div>\n'
         f'      <span class="card-post-date">Latest &middot; {long_date(post.name[:10])}</span>\n'
-        f'      <h3 class="card-post-title"><a href="{href}">{title}</a></h3>\n'
+        f'      <h2 class="card-post-title"><a href="{href}">{title}</a></h2>\n'
         f'      <p class="card-post-summary">{desc}</p>\n'
         f'      <a href="{href}" class="card-read">Read it &rarr;</a>\n'
         f'      <a href="{section}.html" class="enter">Enter the {LABEL[section]} section &rarr;</a>\n    '

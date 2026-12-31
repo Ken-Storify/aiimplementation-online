@@ -162,6 +162,31 @@ def fix_page(path: Path):
     return changed
 
 
+
+def accessibility_page(path: Path):
+    """Add the shared skip link, main landmark, and legal footer links."""
+    text = path.read_text(encoding="utf-8")
+    if 'class="skip-link"' in text:
+        return False
+    if "<body>" not in text or "</header>" not in text or '<footer class="site-footer">' not in text:
+        return False
+    text = text.replace("<body>", '<body>\n<a class="skip-link" href="#main-content">Skip to main content</a>', 1)
+    text = text.replace("</header>", '</header>\n\n<main id="main-content" tabindex="-1">', 1)
+    text = text.replace('<footer class="site-footer">', '</main>\n\n<footer class="site-footer">', 1)
+    text = text.replace('<nav class="main-nav">', '<nav class="main-nav" aria-label="Main">', 1)
+    text = text.replace('<button class="nav-toggle" aria-label="Toggle menu">Menu</button>', '<button class="nav-toggle" type="button">Menu</button>')
+    footer = re.search(r'<footer class="site-footer">.*?</footer>', text, re.S)
+    block = footer.group(0)
+    if '/privacy.html' not in block:
+        links = '<div class="foot-links legal-links"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></div>\n    '
+        m = re.search(r'<p>Leadership in Tough Times', block)
+        if not m:
+            raise ValueError(f"Could not find the footer text in {path}")
+        block = block[:m.start()] + links + block[m.start():]
+        text = text[:footer.start()] + block + text[footer.end():]
+    path.write_text(text, encoding="utf-8")
+    return True
+
 def all_pages():
     return sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
 
@@ -254,7 +279,13 @@ def write_robots():
 
 def main():
     pages = all_pages()
-    n = sum(fix_page(p) for p in pages)
+    updated = set()
+    for p in pages:
+        changed = fix_page(p)
+        changed = accessibility_page(p) or changed
+        if changed:
+            updated.add(p)
+    n = len(updated)
     pages = all_pages()
     posts = posts_sorted(pages)
     write_sitemap(pages)

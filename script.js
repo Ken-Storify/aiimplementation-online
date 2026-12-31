@@ -36,10 +36,14 @@ function initQuiz(root) {
   var resultEl = root.querySelector(".quiz-result");
   var answers = {};
 
-  function showQuestion(index) {
+  function showQuestion(index, moveFocus) {
     questions.forEach(function (q, i) {
       q.classList.toggle("active", i === index);
     });
+    if (moveFocus && questions[index]) {
+      questions[index].setAttribute("tabindex", "-1");
+      questions[index].focus();
+    }
     if (progressEl) {
       progressEl.textContent = "Question " + (index + 1) + " of " + questions.length;
     }
@@ -51,7 +55,7 @@ function initQuiz(root) {
       btn.addEventListener("click", function () {
         answers[q.dataset.key] = btn.dataset.value;
         if (index + 1 < questions.length) {
-          showQuestion(index + 1);
+          showQuestion(index + 1, true);
         } else {
           showResult();
         }
@@ -85,6 +89,8 @@ function initQuiz(root) {
 
     root.querySelector(".risk-line").textContent = riskLine;
     root.querySelector(".risk-detail").textContent = riskDetail;
+    resultEl.setAttribute("tabindex", "-1");
+    resultEl.focus();
 
     var emailBody = "Subject: AI exclusion and coverage confirmation\n\n" +
       "Hi [Broker name],\n\n" +
@@ -121,3 +127,31 @@ function initQuiz(root) {
 
   showQuestion(0);
 }
+
+// Connect the embedded Kit email fields to the notice beside each form.
+(function () {
+  var notices = document.querySelectorAll(".form-notice");
+  if (!notices.length) return;
+  function connect() {
+    notices.forEach(function (notice, i) {
+      if (!notice.id) notice.id = "signup-notice-" + (i + 1);
+      var container = notice.parentElement;
+      container.querySelectorAll("form.formkit-form input").forEach(function (input) {
+        if (input.type === "hidden") return;
+        var ids = (input.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (ids.indexOf(notice.id) === -1) {
+          ids.push(notice.id);
+          input.setAttribute("aria-describedby", ids.join(" "));
+        }
+      });
+    });
+  }
+  function start() {
+    connect();
+    notices.forEach(function (notice) {
+      new MutationObserver(connect).observe(notice.parentElement, { childList: true, subtree: true });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();

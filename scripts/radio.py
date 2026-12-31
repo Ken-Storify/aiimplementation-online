@@ -35,7 +35,7 @@ AUTHOR_LD = {
     "url": "https://kenleatherman.com",
 }
 
-NAV = """    <nav class="main-nav">
+NAV = """    <nav class="main-nav" aria-label="Main">
       <a href="{p}start-here.html">Start Here</a>
       <a href="{p}senior-housing.html">Senior Housing</a>
       <a href="{p}governance.html">Governance</a>
@@ -51,6 +51,7 @@ FOOTER = """<footer class="site-footer">
       <a href="https://linkedin.com/in/kenleatherman">LinkedIn</a>
       <a href="mailto:ken_leatherman@ajg.com">ken_leatherman@ajg.com</a>
     </div>
+    <div class="foot-links legal-links"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></div>
     <p>Leadership in Tough Times &middot; Senior Housing: The AI Gap &middot; Storify Studio</p>
     <p class="disclosure">Ken Leatherman is Senior Vice President at Gallagher. This site, its books, and The Second Ledger methodology are published independently through Storify Studio. Nothing on this site is a Gallagher product, and nothing here should be read as Gallagher-endorsed.</p>
   </div>
@@ -119,14 +120,17 @@ def head(title, desc, url, image, path_prefix, extra_ld=None, rss=False):
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header class="site-header">
   <div class="nav-wrap">
     <a href="{path_prefix}index.html" class="brand">AI <span>Implementation</span></a>
-    <button class="nav-toggle" aria-label="Toggle menu">Menu</button>
+    <button class="nav-toggle" type="button">Menu</button>
 {NAV.format(p=path_prefix)}
   </div>
 </header>
+
+<main id="main-content" tabindex="-1">
 """
 
 
@@ -195,6 +199,8 @@ def episode_page(ep, notes):
   <p style="margin-bottom:60px;"><a href="../ai-radio.html">&larr; All AI Radio episodes</a></p>
 </div>
 
+</main>
+
 {FOOTER}
 
 <script src="../script.js"></script>
@@ -243,6 +249,8 @@ def archive_page(eps):
 
   <p style="margin-bottom:60px;"><a href="index.html">&larr; Back to AI Implementation</a></p>
 </div>
+
+</main>
 
 {FOOTER}
 
